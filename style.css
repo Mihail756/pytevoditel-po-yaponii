@@ -1,0 +1,134 @@
+/* Общие стили учебного проекта */
+:root {
+  --ink: #203449;
+  --muted: #647487;
+  --accent: #b7433f;
+  --accent-dark: #8e302d;
+  --paper: #fbf8f3;
+  --line: #e7e0d7;
+  --white: #fff;
+  --max: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 17px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; }
+.site-header {
+  min-height: 76px;
+  padding: 14px max(24px, calc((100% - var(--max))/2));
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--ink); text-decoration: none; font-weight: 850; font-size: 1.35rem; letter-spacing: .08em; }
+.brand span { font-size: .78rem; letter-spacing: .18em; margin-left: 8px; }
+nav { display: flex; flex-wrap: wrap; gap: 22px; }
+.site-header nav a { color: var(--ink); text-decoration: none; font-weight: 650; }
+.site-header nav a[aria-current="page"] { color: var(--accent); }
+main { max-width: var(--max); margin: 0 auto; padding: 0 24px 70px; }
+.hero {
+  display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 44px;
+  padding: 62px 0 50px;
+}
+.hero > img { width: 100%; height: 490px; object-fit: cover; border-radius: 4px 70px 4px 4px; }
+.hero-copy { padding: 18px 0; }
+h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.025em; }
+h1 { font-size: clamp(2.5rem, 5vw, 4.7rem); margin: 12px 0 20px; }
+h2 { font-size: clamp(1.8rem, 3vw, 2.55rem); margin: 0 0 18px; }
+h3 { font-size: 1.35rem; margin: 0 0 8px; }
+p { margin: 0 0 18px; }
+.lead { color: #4d5d6e; font-size: 1.17rem; max-width: 680px; }
+.eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px; }
+.button {
+  display: inline-block; margin-top: 12px; padding: 12px 22px; color: white; background: var(--accent);
+  text-decoration: none; font-weight: 700; border-radius: 3px;
+}
+.button:hover { color: white; background: var(--accent-dark); }
+.section { padding: 55px 0; border-top: 1px solid var(--line); }
+.section-heading { max-width: 720px; margin-bottom: 25px; }
+blockquote {
+  margin: 28px 0; padding: 20px 26px; border-left: 4px solid var(--accent);
+  background: #f2ece4; font-family: Georgia, serif; font-size: 1.25rem;
+}
+blockquote cite { display: block; margin-top: 8px; color: var(--muted); font: italic .9rem system-ui, sans-serif; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.place-card { background: white; border: 1px solid var(--line); }
+.place-card img { width: 100%; height: 220px; object-fit: cover; }
+.place-card div { padding: 20px; }
+.place-card p { color: var(--muted); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center; }
+figure { margin: 0; }
+figure img { width: 100%; max-height: 430px; object-fit: cover; }
+figcaption, .small-note, .note { color: var(--muted); font-size: .9rem; }
+figcaption { padding-top: 9px; }
+.notice { padding: 28px 32px; background: #f2e7df; border-left: 4px solid var(--accent); }
+.notice h2 { font-size: 1.45rem; }
+.site-footer {
+  padding: 28px 24px; text-align: center; background: #203449; color: #f8f5f0; font-size: .9rem;
+}
+.site-footer p { margin: 4px 0; }
+.site-footer a { color: #fff; }
+.page-main { padding-top: 50px; }
+.page-intro { padding: 12px 0 38px; }
+.page-intro h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+.toc { padding: 24px 28px; margin: 0 0 25px; background: white; border: 1px solid var(--line); }
+.toc h2 { font-size: 1.3rem; }
+.toc ul { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; padding-left: 20px; }
+.content-article { padding: 42px 0; border-bottom: 1px solid var(--line); }
+.content-article h2 { margin-bottom: 20px; }
+.wide-image { width: 100%; max-height: 480px; object-fit: cover; margin: 22px 0; }
+.table-wrap { overflow-x: auto; background: white; }
+table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: .95rem; }
+caption { padding: 14px; text-align: left; font-weight: 700; background: #f1eae2; }
+th, td { padding: 13px 15px; text-align: left; border: 1px solid var(--line); }
+thead, tfoot { background: #f1eae2; }
+video, audio { display: block; max-width: 100%; margin: 15px 0; }
+video { width: min(100%, 800px); background: #111; }
+.video-frame { position: relative; width: min(100%, 800px); aspect-ratio: 16 / 9; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.frame-wrap { border: 1px solid var(--line); background: white; padding: 8px; }
+.frame-wrap iframe { display: block; width: 100%; height: 260px; border: 0; }
+.author-card { display: flex; gap: 24px; align-items: center; padding: 26px; background: white; border: 1px solid var(--line); }
+.avatar { display: grid; place-items: center; flex: 0 0 90px; height: 90px; border-radius: 50%; background: #f2e7df; color: var(--accent); font-size: 2.2rem; }
+.author-card p { margin-bottom: 8px; }
+.recipe { display: grid; grid-template-columns: .8fr 1.2fr; background: white; border: 1px solid var(--line); }
+.recipe > img { width: 100%; height: 100%; min-height: 440px; object-fit: cover; }
+.recipe-body { padding: 26px; }
+.recipe h3 { font-size: 1.7rem; }
+.micro-card { padding: 24px; background: white; border-left: 4px solid var(--accent); }
+.resource-list li { margin: 9px 0; }
+.frame-page { background: white; }
+.frame-page main { padding: 20px; }
+.frame-page h1 { font-size: 1.8rem; }
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .site-header { align-items: flex-start; flex-direction: column; padding: 16px 20px; gap: 10px; }
+  nav { gap: 14px; }
+  main { padding-left: 20px; padding-right: 20px; }
+  .hero, .split, .recipe { grid-template-columns: 1fr; gap: 24px; }
+  .hero { padding-top: 36px; }
+  .hero > img { height: 300px; border-radius: 4px 45px 4px 4px; }
+  .cards { grid-template-columns: 1fr; }
+  .place-card img { height: 240px; }
+  .recipe > img { min-height: 240px; max-height: 300px; }
+  .author-card { align-items: flex-start; }
+  .toc ul { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Увеличение фотографий по нажатию */
+main img[role="button"] { cursor: zoom-in; }
+main img[role="button"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.lightbox { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 56px 18px 24px; background: rgba(8, 15, 23, .94); }
+.lightbox.is-open { display: flex; }
+.lightbox img { max-width: min(94vw, 1300px); max-height: 78vh; width: auto; height: auto; object-fit: contain; cursor: auto; }
+.lightbox-caption { color: white; text-align: center; margin: 14px 0 0; max-width: 900px; }
+.lightbox-close { position: absolute; top: 12px; right: 20px; border: 0; background: transparent; color: white; font-size: 42px; line-height: 1; cursor: pointer; padding: 4px 12px; }
+.lightbox-lock { overflow: hidden; }
+@media (max-width: 600px) { .lightbox { padding: 58px 10px 18px; } .lightbox img { max-width: 96vw; max-height: 75vh; } }
